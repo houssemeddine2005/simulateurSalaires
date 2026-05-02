@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Simulateur salaire brut net 2024 — Cadre, non-cadre, fonctionnaire, libéral, portage salarial, apprenti. Calcul instantané avec prélèvement à la source."/>
+<title>Simulateur Salaire Brut ↔ Net 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   SIMULATEUR SALAIRE — Version Finale 2024
+   Police : DM Serif Display + DM Sans
+   Thème : Blanc cassé / Marine foncé / Or
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --navy:      #0f1f3d;
+  --navy-2:    #1a3560;
+  --gold:      #c8973a;
+  --gold-l:    #f5e6c8;
+  --gold-ll:   #fdf8ef;
+  --teal:      #0d7a6b;
+  --teal-l:    #e2f5f2;
+  --red:       #c0392b;
+  --red-l:     #fdecea;
+  --cream:     #faf9f6;
+  --white:     #ffffff;
+  --ink:       #1a1a2e;
+  --ink-2:     #3d3d5c;
+  --ink-3:     #7a7a9a;
+  --ink-4:     #b0b0c8;
+  --border:    #e8e6e0;
+  --border-2:  #d5d2ca;
+  --r:         10px;
+  --r-lg:      16px;
+  --r-xl:      20px;
+  --shadow:    0 2px 8px rgba(15,31,61,.08), 0 8px 32px rgba(15,31,61,.06);
+  --shadow-lg: 0 8px 40px rgba(15,31,61,.14);
+  --font-d:   'DM Serif Display', Georgia, serif;
+  --font:     'DM Sans', system-ui, sans-serif;
+  --tr:        .17s ease;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}
+
+/* ─── HEADER ─── */
+.hdr{
+  position:sticky;top:0;z-index:200;
+  background:rgba(250,249,246,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.hdr-in{
+  max-width:1300px;margin:0 auto;
+  display:flex;align-items:center;gap:1.5rem;
+  padding:0 1.5rem;height:58px;
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:var(--gold);font-weight:700;
+  font-family:var(--font-d);
+}
+.brand-name{font-size:.92rem;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.brand-name em{font-style:normal;color:var(--navy);font-weight:700}
+.hdr-nav{margin-left:auto;display:flex;gap:.15rem}
+.hdr-nav a{
+  display:block;padding:.35rem .8rem;
+  text-decoration:none;color:var(--ink-3);font-size:.82rem;font-weight:500;
+  border-radius:6px;transition:all var(--tr);
+}
+.hdr-nav a:hover,.hdr-nav a.on{background:var(--gold-ll);color:var(--navy)}
+.hdr-burger{
+  display:none;background:none;border:none;cursor:pointer;
+  margin-left:auto;padding:4px;
+}
+.hdr-burger span{display:block;width:20px;height:2px;background:var(--ink-2);border-radius:2px;margin:4px 0;transition:all var(--tr)}
+
+@media(max-width:680px){
+  .hdr-nav{display:none}
+  .hdr-burger{display:block}
+  .hdr-nav.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:58px;left:0;right:0;
+    background:var(--white);border-bottom:1px solid var(--border);
+    padding:1rem 1.5rem;gap:.25rem;
+    box-shadow:var(--shadow);
+  }
+}
+
+/* ─── HERO ─── */
+.hero{
+  background:var(--navy);
+  color:#fff;padding:4rem 1.5rem 5rem;
+  text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-120px;left:50%;transform:translateX(-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,151,58,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:50px;
+  background:var(--cream);
+  clip-path:ellipse(60% 100% at 50% 100%);
+}
+.hero-in{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.3rem 1rem;margin-bottom:1.5rem;
+  border:1px solid rgba(200,151,58,.35);
+  border-radius:99px;background:rgba(200,151,58,.1);
+  font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+}
+.hero-pill::before{content:'●';font-size:.5rem;color:var(--gold)}
+.hero h1{
+  font-family:var(--font-d);
+  font-size:clamp(2rem,5.5vw,3.4rem);
+  line-height:1.12;letter-spacing:-.02em;
+  margin-bottom:1rem;
+  font-weight:400;
+}
+.hero h1 em{font-style:italic;color:#93c5fd}
+.hero-sub{
+  font-size:.9rem;color:rgba(255,255,255,.55);font-weight:300;
+  margin-bottom:1.75rem;letter-spacing:.01em;
+}
+.hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.chip{
+  padding:.25rem .75rem;
+  border:1px solid rgba(255,255,255,.15);border-radius:99px;
+  font-size:.75rem;color:rgba(255,255,255,.6);font-weight:400;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.main{padding:2rem 1.5rem 4rem;max-width:1300px;margin:0 auto}
+.layout{display:grid;grid-template-columns:420px 1fr;gap:1.75rem;align-items:start}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}}
+
+/* ─── CARD BASE ─── */
+.card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);box-shadow:var(--shadow);
+  padding:1.75rem;
+}
+.card+.card{margin-top:1.25rem}
+
+/* ─── SECTION LABEL ─── */
+.slabel{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem;
+}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── TOGGLE MODE ─── */
+.toggle-row{
+  display:flex;background:var(--cream);
+  border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+}
+.toggle-btn{
+  flex:1;height:42px;border:none;background:transparent;
+  font-family:var(--font);font-size:.875rem;font-weight:500;
+  color:var(--ink-3);cursor:pointer;transition:all var(--tr);
+}
+.toggle-btn.on{background:var(--navy);color:#fff}
+
+/* ─── PERIOD TABS ─── */
+.period-tabs{display:flex;gap:.25rem;margin-bottom:.65rem}
+.ptab{
+  padding:.3rem .85rem;border:1px solid var(--border);border-radius:6px;
+  background:var(--cream);color:var(--ink-3);
+  font-family:var(--font);font-size:.78rem;font-weight:500;
+  cursor:pointer;transition:all var(--tr);
+}
+.ptab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ─── SALARY INPUT ─── */
+.sal-wrap{position:relative}
+.sal-wrap input{
+  width:100%;height:60px;
+  border:2px solid var(--border);border-radius:var(--r);
+  background:var(--white);color:var(--ink);
+  font-family:var(--font);font-size:2rem;font-weight:700;
+  padding:0 2.5rem 0 1rem;outline:none;
+  transition:border-color var(--tr),box-shadow var(--tr);
+  -moz-appearance:textfield;appearance:textfield;
+}
+.sal-wrap input::-webkit-inner-spin-button,
+.sal-wrap input::-webkit-outer-spin-button{-webkit-appearance:none}
+.sal-wrap input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,31,61,.1)}
+.sal-sym{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:1.1rem;font-weight:600;color:var(--ink-4);pointer-events:none;
+}
+.presets{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.preset-lbl{font-size:.7rem;color:var(--ink-4)}
+.pbtn{
+  padding:.18rem .6rem;border:1px solid var(--border-2);border-radius:5px;
+  background:var(--cream);color:var(--ink-2);font-family:var(--font);
+  font-size:.72rem;font-weight:600;cursor:pointer;transition:all var(--tr);
+}
+.pbtn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ─── STATUT GRID ─── */
+.statuts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.stbtn{
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:.1rem;padding:.65rem .8rem;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  background:var(--white);cursor:pointer;transition:all var(--tr);
+  text-align:left;
+}
+.stbtn:hover{border-color:var(--navy);background:var(--gold-ll)}
+.stbtn.on{border-color:var(--navy);background:var(--gold-ll)}
+.stbtn-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.35rem}
+.stbtn-icon{font-size:.95rem}
+.stbtn-badge{
+  font-size:.6rem;font-weight:700;letter-spacing:.04em;
+  padding:.1rem .4rem;border-radius:4px;
+  background:var(--border);color:var(--ink-3);
+}
+.stbtn.on .stbtn-badge{background:var(--navy);color:var(--gold)}
+.stbtn-name{font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.stbtn.on .stbtn-name{color:var(--navy)}
+
+/* ─── SLIDER ─── */
+.field-lbl{
+  font-size:.75rem;font-weight:600;color:var(--ink-3);
+  margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;
+}
+.field-lbl strong{color:var(--navy);font-weight:700}
+.field-lbl small{font-size:.68rem;color:var(--ink-4);font-weight:400}
+.slider-row{display:flex;align-items:center;gap:.65rem}
+.smark{font-size:.7rem;color:var(--ink-4);white-space:nowrap}
+input[type=range]{
+  flex:1;height:4px;-webkit-appearance:none;appearance:none;
+  background:var(--border);border-radius:99px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--white);
+  box-shadow:0 0 0 2px var(--navy),0 2px 8px rgba(15,31,61,.25);
+  cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--white);
+  box-shadow:0 0 0 2px var(--navy);cursor:pointer;
+}
+
+/* ─── SELECT ─── */
+.sel-wrap{position:relative}
+.sel-wrap select{
+  width:100%;height:40px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  background:var(--white);color:var(--ink);
+  font-family:var(--font);font-size:.85rem;
+  padding:0 2.2rem 0 .85rem;
+  -webkit-appearance:none;appearance:none;outline:none;cursor:pointer;
+  transition:border-color var(--tr);
+}
+.sel-wrap select:focus{border-color:var(--navy)}
+.sel-arr{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  color:var(--ink-4);pointer-events:none;font-size:.75rem;
+}
+
+/* ─── MOIS TABS ─── */
+.mois-row{display:flex;gap:.3rem}
+.mbtn{
+  flex:1;height:36px;border:1px solid var(--border);border-radius:6px;
+  background:var(--cream);color:var(--ink-3);
+  font-family:var(--font);font-size:.78rem;font-weight:500;
+  cursor:pointer;transition:all var(--tr);
+}
+.mbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ─── CHECKBOXES ─── */
+.opts{display:flex;flex-direction:column;gap:.4rem}
+.opt-row{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.45rem .7rem;border-radius:8px;
+  border:1px solid transparent;cursor:pointer;
+  transition:all var(--tr);
+}
+.opt-row:hover{background:var(--cream);border-color:var(--border)}
+.opt-row input{display:none}
+.cbox{
+  width:17px;height:17px;border-radius:4px;flex-shrink:0;
+  border:2px solid var(--border-2);background:var(--white);
+  position:relative;transition:all var(--tr);
+}
+.opt-row input:checked~.cbox{background:var(--navy);border-color:var(--navy)}
+.opt-row input:checked~.cbox::after{
+  content:'';position:absolute;
+  left:3px;top:0px;width:5px;height:9px;
+  border:2px solid #fff;border-top:none;border-left:none;
+  transform:rotate(45deg);
+}
+.opt-lbl{font-size:.82rem;color:var(--ink-2)}
+.opt-lbl small{color:var(--ink-4)}
+
+/* ─── PORTAGE FRAIS PANEL ─── */
+.portage-panel{
+  margin-top:.5rem;
+  background:var(--gold-ll);
+  border:1px solid var(--gold-l);
+  border-radius:var(--r);padding:.85rem 1rem;
+  display:none;
+}
+.portage-panel.vis{display:block}
+.portage-panel .field-lbl{color:var(--ink-2);margin-bottom:.4rem}
+
+/* ─── RESET BTN ─── */
+.reset-btn{
+  width:100%;height:38px;margin-top:.75rem;
+  border:1px solid var(--border);border-radius:var(--r);
+  background:transparent;color:var(--ink-3);
+  font-family:var(--font);font-size:.82rem;cursor:pointer;
+  transition:all var(--tr);
+}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ─── RÉSULTAT HERO ─── */
+.res-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.rtab{
+  padding:.45rem 1.1rem;border:none;background:none;
+  font-family:var(--font);font-size:.85rem;font-weight:500;
+  color:var(--ink-3);cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all var(--tr);
+}
+.rtab.on{color:var(--navy);border-bottom-color:var(--navy)}
+
+.res-amounts{
+  display:flex;align-items:center;gap:1.25rem;
+  flex-wrap:wrap;margin-bottom:1.5rem;
+}
+.res-col{flex:1;min-width:90px}
+.res-lbl{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);margin-bottom:.3rem;
+}
+.res-val{
+  font-family:var(--font-d);
+  font-size:clamp(1.4rem,3.5vw,2.1rem);
+  color:var(--ink);letter-spacing:-.03em;
+  transition:all .2s ease;
+}
+.res-val small{font-family:var(--font);font-size:.9rem;font-weight:400;color:var(--ink-4)}
+.res-col.hi .res-val{color:var(--teal)}
+.res-col.dim .res-val{color:var(--navy)}
+.res-arrow{font-size:1.4rem;color:var(--ink-4);flex-shrink:0;padding-bottom:.4rem}
+
+/* ─── BARRE RÉPARTITION ─── */
+.rbar{height:12px;border-radius:99px;overflow:hidden;display:flex;margin-bottom:.65rem;background:var(--border)}
+.rb{height:100%;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.rb-net{background:var(--navy)}
+.rb-cs {background:#e04b4a}
+.rb-csg{background:#0d7a6b}
+.rb-ir {background:#c8973a}
+
+.rleg{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;font-size:.72rem;color:var(--ink-3)}
+.rdot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  margin-right:4px;vertical-align:middle;
+}
+.rleg-val{font-weight:700;color:var(--ink-2);margin-left:2px}
+
+/* ─── BREAKDOWN ─── */
+.breakdown-hdr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.5rem;border-bottom:1px solid var(--border);
+}
+.breakdown-hdr h2{font-size:.9rem;font-weight:600;color:var(--ink)}
+.bd-toggle{
+  font-size:.78rem;color:var(--navy);
+  border:none;background:none;cursor:pointer;
+  padding:.25rem .5rem;border-radius:5px;
+  transition:background var(--tr);
+}
+.bd-toggle:hover{background:var(--gold-ll)}
+.breakdown-body{padding:0 1.5rem .75rem;display:none}
+.bds{
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-4);padding:.9rem 0 .2rem;
+}
+.bdr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.42rem 0;border-bottom:1px solid var(--cream);
+  font-size:.83rem;
+}
+.bdr:last-child{border:none}
+.bdl{color:var(--ink-2)}
+.bdl.in{padding-left:1.1rem;color:var(--ink-3);font-size:.77rem}
+.bdl.in::before{content:'↳ ';color:var(--ink-4)}
+.bdv{font-weight:600}
+.bdv.neg{color:var(--red)}
+.bdv.pos{color:var(--teal)}
+.bdv.warn{color:var(--gold)}
+.bdv.muted{color:var(--ink)}
+.net-box{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--teal-l);border-radius:8px;padding:.65rem .9rem;
+  margin:.4rem 0;font-weight:700;color:var(--teal);font-size:.88rem;
+}
+.total-bdr{
+  border-top:2px solid var(--ink)!important;
+  margin-top:.4rem;padding-top:.7rem!important;
+}
+.total-bdr .bdl{font-weight:700;font-size:.9rem;color:var(--ink)}
+.total-bdr .bdv{font-size:.95rem;color:var(--ink)}
+
+/* ─── METRICS ─── */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr}}
+.mcard{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:.9rem 1rem;
+  box-shadow:0 1px 4px rgba(15,31,61,.05);
+}
+.mlbl{
+  font-size:.63rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink-4);margin-bottom:.25rem;
+}
+.mval{font-family:var(--font-d);font-size:1.15rem;color:var(--ink)}
+
+/* ─── IR CARD ─── */
+.ir-card{
+  background:var(--gold-ll);border:1px solid var(--gold-l);
+  border-radius:var(--r-xl);padding:1.5rem;
+}
+.ir-hdr{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.ir-hdr h3{font-size:.88rem;font-weight:600;color:var(--gold)}
+.ir-row{
+  display:flex;justify-content:space-between;
+  padding:.38rem 0;font-size:.82rem;
+  border-bottom:1px solid rgba(200,151,58,.2);
+}
+.ir-row:last-child{border:none}
+.ir-lbl{color:var(--ink-2)}
+.ir-val{font-weight:700;color:var(--gold)}
+.ir-row.ir-tot{
+  border-top:2px solid var(--gold)!important;border-bottom:none;
+  margin-top:.4rem;padding-top:.6rem;
+}
+.ir-row.ir-tot .ir-lbl{font-weight:700;color:var(--ink)}
+.ir-row.ir-tot .ir-val{font-size:.92rem}
+.ir-note{margin-top:.85rem;font-size:.72rem;color:var(--ink-4);font-style:italic}
+
+/* ─── COMPARE ─── */
+.cmp-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:1.5rem;box-shadow:var(--shadow)}
+.cmp-hdr{margin-bottom:1.1rem}
+.cmp-hdr h3{font-size:.9rem;font-weight:600}
+.cmp-hdr p{font-size:.75rem;color:var(--ink-4);margin-top:.1rem}
+.cmp-row{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.45rem 0;border-bottom:1px solid var(--cream);
+}
+.cmp-row:last-child{border:none}
+.cmp-row.active{
+  background:var(--gold-ll);margin:0 -.5rem;
+  padding:.45rem .5rem;border-radius:7px;border:none;
+}
+.cmp-ico{font-size:.95rem;width:20px;text-align:center;flex-shrink:0}
+.cmp-lbl{font-size:.78rem;font-weight:500;color:var(--ink-2);width:120px;flex-shrink:0}
+.cmp-row.active .cmp-lbl{color:var(--navy);font-weight:600}
+.cmp-bar-w{flex:1;background:var(--cream);border-radius:99px;height:7px;overflow:hidden}
+.cmp-bar{height:100%;border-radius:99px;background:var(--ink-4);transition:width .5s cubic-bezier(.4,0,.2,1)}
+.cmp-row.active .cmp-bar{background:var(--navy)}
+.cmp-net{font-size:.82rem;font-weight:700;width:65px;text-align:right;flex-shrink:0;color:var(--ink)}
+.cmp-row.active .cmp-net{color:var(--teal)}
+
+/* ─── TABLE EXEMPLES ─── */
+.examples-section{
+  padding:3.5rem 1.5rem;background:var(--white);
+  border-top:1px solid var(--border);
+}
+.sec-inner{max-width:1000px;margin:0 auto}
+.sec-title{
+  font-family:var(--font-d);font-size:1.7rem;letter-spacing:-.02em;
+  margin-bottom:.4rem;
+}
+.sec-sub{font-size:.85rem;color:var(--ink-3);margin-bottom:1.5rem}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{
+  background:var(--cream);font-size:.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--ink-4);
+  padding:.7rem 1rem;text-align:left;border-bottom:2px solid var(--border);
+  white-space:nowrap;
+}
+td{padding:.62rem 1rem;border-bottom:1px solid var(--border);color:var(--ink-2);font-weight:500}
+tr:hover td{background:var(--gold-ll)}
+td.g{color:var(--teal)!important;font-weight:600}
+td.b{color:var(--navy)!important}
+
+/* ─── FAQ ─── */
+.faq-section{padding:3.5rem 1.5rem;background:var(--cream);border-top:1px solid var(--border)}
+.faq-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1.1rem}
+details.fi{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+}
+details.fi summary{
+  padding:.9rem 1.25rem;cursor:pointer;
+  font-weight:600;font-size:.87rem;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background var(--tr);
+}
+details.fi summary::-webkit-details-marker{display:none}
+details.fi summary::after{content:'▾';color:var(--ink-4);flex-shrink:0;margin-left:.75rem;transition:transform var(--tr)}
+details.fi[open] summary::after{transform:rotate(180deg)}
+details.fi[open] summary{background:var(--gold-ll)}
+details.fi p{padding:.1rem 1.25rem 1rem;font-size:.84rem;color:var(--ink-3);line-height:1.75}
+details.fi p strong{color:var(--ink)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--navy);color:#fff;padding:2rem 1.5rem}
+.ftr-in{max-width:1300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.65rem;text-align:center}
+.ftr-brand{font-family:var(--font-d);font-size:1.15rem;color:var(--gold)}
+.ftr-legal{font-size:.75rem;color:rgba(255,255,255,.35);max-width:540px}
+.ftr-links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.ftr-links a{font-size:.75rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color var(--tr)}
+.ftr-links a:hover{color:var(--gold)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes pop{0%{opacity:.4;transform:translateY(3px)}100%{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .22s ease forwards}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:480px){
+  .statuts{grid-template-columns:1fr}
+  .res-amounts{gap:.75rem}
+  .mois-row .mbtn{font-size:.7rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#" class="brand">
+      <div class="brand-mark">S</div>
+      <span class="brand-name">Salaire<em>Net</em></span>
+    </a>
+    <nav class="hdr-nav" id="hdrNav">
+      <a href="#simulateur" class="on">Simulateur</a>
+      <a href="#exemples">Exemples</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="hdr-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-pill">Taux officiels 2024</div>
+    <h1>Calculez votre salaire<br/><em>brut en net</em> instantanément</h1>
+    <p class="hero-sub">Résultat immédiat · Zéro inscription · 100 % gratuit</p>
+    <div class="hero-chips">
+      <span class="chip">Non-cadre</span>
+      <span class="chip">Cadre</span>
+      <span class="chip">Fonction publique</span>
+      <span class="chip">Libéral</span>
+      <span class="chip">Portage salarial</span>
+      <span class="chip">Apprenti</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SIMULATEUR ═══ -->
+<div class="main" id="simulateur">
+<div class="layout">
+
+  <!-- ─── INPUTS ─── -->
+  <aside>
+    <div class="card">
+
+      <!-- Mode -->
+      <div class="slabel">Sens du calcul</div>
+      <div class="toggle-row" id="modeCtrl" style="margin-bottom:1.25rem">
+        <button class="toggle-btn on" data-v="brut-net">Brut → Net</button>
+        <button class="toggle-btn" data-v="net-brut">Net → Brut</button>
+      </div>
+
+      <!-- Salaire -->
+      <div class="slabel" id="salLbl">Salaire brut</div>
+      <div class="period-tabs" id="periodCtrl">
+        <button class="ptab on" data-v="mensuel">Mensuel</button>
+        <button class="ptab" data-v="annuel">Annuel</button>
+        <button class="ptab" data-v="horaire">Horaire</button>
+      </div>
+      <div class="sal-wrap" style="margin-bottom:.6rem">
+        <input type="number" id="salInput" value="3000" min="0" max="999999" step="50" autocomplete="off"/>
+        <span class="sal-sym">€</span>
+      </div>
+      <div class="presets">
+        <span class="preset-lbl">Rapide :</span>
+        <button class="pbtn" data-v="1801.80">SMIC</button>
+        <button class="pbtn" data-v="2500">2 500 €</button>
+        <button class="pbtn" data-v="3000">3 000 €</button>
+        <button class="pbtn" data-v="5000">5 000 €</button>
+        <button class="pbtn" data-v="8000">8 000 €</button>
+      </div>
+
+      <div style="height:1.25rem"></div>
+
+      <!-- Statut -->
+      <div class="slabel">Statut professionnel</div>
+      <div class="statuts" id="statutCtrl">
+        <button class="stbtn on" data-v="non-cadre">
+          <div class="stbtn-top"><span class="stbtn-icon">👔</span><span class="stbtn-badge">~22 %</span></div>
+          <span class="stbtn-name">Non-cadre</span>
+        </button>
+        <button class="stbtn" data-v="cadre">
+          <div class="stbtn-top"><span class="stbtn-icon">💼</span><span class="stbtn-badge">~25 %</span></div>
+          <span class="stbtn-name">Cadre</span>
+        </button>
+        <button class="stbtn" data-v="fonctionnaire">
+          <div class="stbtn-top"><span class="stbtn-icon">🏛️</span><span class="stbtn-badge">~22 %</span></div>
+          <span class="stbtn-name">Fonction publique</span>
+        </button>
+        <button class="stbtn" data-v="liberal">
+          <div class="stbtn-top"><span class="stbtn-icon">🩺</span><span class="stbtn-badge">~45 %</span></div>
+          <span class="stbtn-name">Libéral (TNS)</span>
+        </button>
+        <button class="stbtn" data-v="portage">
+          <div class="stbtn-top"><span class="stbtn-icon">🤝</span><span class="stbtn-badge" id="portageBadge">~30 %</span></div>
+          <span class="stbtn-name">Portage salarial</span>
+        </button>
+        <button class="stbtn" data-v="apprenti">
+          <div class="stbtn-top"><span class="stbtn-icon">🎓</span><span class="stbtn-badge">0 %</span></div>
+          <span class="stbtn-name">Apprenti</span>
+        </button>
+      </div>
+
+      <!-- Portage frais panel -->
+      <div class="portage-panel" id="portagePanel">
+        <div class="field-lbl">
+          Frais de gestion société de portage
+          <strong id="portageLabel">7,0 %</strong>
+        </div>
+        <div class="slider-row">
+          <span class="smark">1 %</span>
+          <input type="range" id="portageSlider" min="1" max="15" value="7" step="0.5"/>
+          <span class="smark">15 %</span>
+        </div>
+        <div style="margin-top:.6rem;font-size:.73rem;color:var(--ink-3)">
+          Ces frais sont prélevés sur le CA HT avant calcul des cotisations.
+        </div>
+      </div>
+
+      <div style="height:1.25rem"></div>
+
+      <!-- Temps de travail -->
+      <div class="field-lbl">
+        Temps de travail
+        <span><strong id="tpsVal">100 %</strong> <small id="tpsH">· 151h67/mois</small></span>
+      </div>
+      <div class="slider-row" style="margin-bottom:1.25rem">
+        <span class="smark">10 %</span>
+        <input type="range" id="tpsSlider" min="10" max="100" value="100" step="5"/>
+        <span class="smark">100 %</span>
+      </div>
+
+      <!-- Primes -->
+      <div class="slabel">Primes conventionnelles</div>
+      <div class="mois-row" id="moisCtrl" style="margin-bottom:1.25rem">
+        <button class="mbtn on" data-v="12">12 mois</button>
+        <button class="mbtn" data-v="13">13 mois</button>
+        <button class="mbtn" data-v="14">14 mois</button>
+        <button class="mbtn" data-v="15">15 mois</button>
+      </div>
+
+      <!-- Fiscal -->
+      <div class="field-lbl" style="margin-bottom:.5rem">Situation fiscale</div>
+      <div class="sel-wrap" style="margin-bottom:1.25rem">
+        <select id="fiscal">
+          <option value="1">Célibataire – 1 part</option>
+          <option value="2">Marié·e sans enfant – 2 parts</option>
+          <option value="2.5">Marié·e + 1 enfant – 2,5 parts</option>
+          <option value="3">Marié·e + 2 enfants – 3 parts</option>
+          <option value="4">Marié·e + 3 enfants et + – 4 parts</option>
+          <option value="2">Parent isolé + 1 enfant – 2 parts</option>
+        </select>
+        <span class="sel-arr">▾</span>
+      </div>
+
+      <!-- PAS -->
+      <div class="field-lbl">
+        Prélèvement à la source (PAS)
+        <strong id="pasVal">0,0 %</strong>
+      </div>
+      <div class="slider-row" style="margin-bottom:.5rem">
+        <span class="smark">0 %</span>
+        <input type="range" id="pasSlider" min="0" max="45" value="0" step="0.5"/>
+        <span class="smark">45 %</span>
+      </div>
+      <div id="pasHint" style="display:none;margin-bottom:1.25rem;font-size:.72rem;color:var(--navy);background:var(--gold-ll);padding:.45rem .75rem;border-radius:6px;border-left:3px solid var(--gold)">
+        💡 Trouvez votre taux sur impots.gouv.fr ou votre dernier bulletin de salaire.
+      </div>
+      <div style="height:.5rem" id="pasSpacer"></div>
+
+      <!-- Options -->
+      <div class="slabel">Options</div>
+      <div class="opts">
+        <label class="opt-row">
+          <input type="checkbox" id="optMutuelle"/>
+          <span class="cbox"></span>
+          <span class="opt-lbl">Mutuelle entreprise <small>(−50 €/mois)</small></span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optTickets"/>
+          <span class="cbox"></span>
+          <span class="opt-lbl">Tickets restaurant <small>(part sal. −100 €/mois)</small></span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optHS"/>
+          <span class="cbox"></span>
+          <span class="opt-lbl">Heures supplémentaires <small>(+10h/mois, ×1,25)</small></span>
+        </label>
+        <label class="opt-row">
+          <input type="checkbox" id="optTT"/>
+          <span class="cbox"></span>
+          <span class="opt-lbl">Allocation télétravail <small>(+2,50 €/j × 10j)</small></span>
+        </label>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">↺ Réinitialiser</button>
+    </div>
+  </aside>
+
+  <!-- ─── RÉSULTATS ─── -->
+  <section>
+
+    <!-- Carte résultat principal -->
+    <div class="card" style="padding:0">
+      <div style="padding:1.5rem 1.75rem 0">
+        <div class="res-tabs" id="resTabsCtrl">
+          <button class="rtab on" data-v="mensuel">Mensuel</button>
+          <button class="rtab" data-v="annuel">Annuel</button>
+          <button class="rtab" data-v="horaire">Horaire</button>
+        </div>
+        <div class="res-amounts">
+          <div class="res-col">
+            <div class="res-lbl">Brut</div>
+            <div class="res-val" id="rBrut">3 000 <small>€</small></div>
+          </div>
+          <div class="res-arrow">→</div>
+          <div class="res-col hi">
+            <div class="res-lbl">Net social</div>
+            <div class="res-val" id="rNet">2 309 <small>€</small></div>
+          </div>
+          <div class="res-col dim" id="colIR" style="display:none">
+            <div class="res-lbl">Net après impôt</div>
+            <div class="res-val" id="rNetIR">— <small>€</small></div>
+          </div>
+        </div>
+        <div class="rbar">
+          <div class="rb rb-net" id="rbNet"></div>
+          <div class="rb rb-cs"  id="rbCs"></div>
+          <div class="rb rb-csg" id="rbCsg"></div>
+          <div class="rb rb-ir"  id="rbIr"></div>
+        </div>
+        <div class="rleg" style="margin-bottom:1.5rem">
+          <span><i class="rdot" style="background:var(--navy)"></i>Net <span class="rleg-val" id="lpNet"></span></span>
+          <span><i class="rdot" style="background:#e04b4a"></i>Cotisations <span class="rleg-val" id="lpCs"></span></span>
+          <span><i class="rdot" style="background:var(--teal)"></i>CSG/CRDS <span class="rleg-val" id="lpCsg"></span></span>
+          <span id="irLeg" style="display:none"><i class="rdot" style="background:var(--gold)"></i>Impôt <span class="rleg-val" id="lpIr"></span></span>
+        </div>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="breakdown-hdr">
+        <h2>Détail du calcul</h2>
+        <button class="bd-toggle" id="bdToggle">Afficher le détail ▾</button>
+      </div>
+      <div class="breakdown-body" id="bdBody"></div>
+    </div>
+
+    <!-- Métriques -->
+    <div class="card" style="padding:1.25rem 1.5rem">
+      <div class="metrics">
+        <div class="mcard"><div class="mlbl">Taux charges sal.</div><div class="mval" id="mCharges">—</div></div>
+        <div class="mcard"><div class="mlbl">Coût employeur/mois</div><div class="mval" id="mCout">—</div></div>
+        <div class="mcard"><div class="mlbl">Net annuel</div><div class="mval" id="mAnnuel">—</div></div>
+        <div class="mcard"><div class="mlbl">IR estimé (annuel)</div><div class="mval" id="mIR">—</div></div>
+        <div class="mcard"><div class="mlbl">Net horaire</div><div class="mval" id="mHoraire">—</div></div>
+        <div class="mcard"><div class="mlbl">Net journalier</div><div class="mval" id="mJour">—</div></div>
+      </div>
+    </div>
+
+    <!-- IR par tranches -->
+    <div class="ir-card" id="irCard" style="display:none">
+      <div class="ir-hdr">
+        <span style="font-size:1rem">📊</span>
+        <h3>Estimation IR par tranches — barème 2024</h3>
+      </div>
+      <div id="irBody"></div>
+      <p class="ir-note">* Abattement forfaitaire 10 % appliqué. Estimation non contractuelle.</p>
+    </div>
+
+    <!-- Comparaison statuts -->
+    <div class="cmp-card">
+      <div class="cmp-hdr">
+        <h3>Comparaison selon le statut</h3>
+        <p>Net social mensuel pour le même salaire brut</p>
+      </div>
+      <div id="cmpBody"></div>
+    </div>
+
+  </section>
+</div>
+</div>
+
+<!-- ═══ EXEMPLES ═══ -->
+<section class="examples-section" id="exemples">
+  <div class="sec-inner">
+    <h2 class="sec-title">Exemples brut → net 2024</h2>
+    <p class="sec-sub">Salariés non-cadres · Taux officiels URSSAF · Sans options</p>
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Brut mensuel</th>
+            <th>Net mensuel</th>
+            <th>Net annuel</th>
+            <th>Taux charges</th>
+            <th>Coût employeur</th>
+            <th>Ratio net/brut</th>
+          </tr>
+        </thead>
+        <tbody id="exBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section" id="faq">
+  <div class="sec-inner">
+    <h2 class="sec-title">Questions fréquentes</h2>
+    <div class="faq-list">
+      <details class="fi">
+        <summary>Quelle différence entre salaire brut et net ?</summary>
+        <p>Le <strong>salaire brut</strong> est la rémunération totale avant déductions. Le <strong>salaire net</strong> est ce que vous percevez après cotisations sociales salariales. Pour un non-cadre, le ratio net/brut est d'environ 77–78 % ; pour un cadre, ~75 %. Le net <em>après impôt</em> déduit en plus le prélèvement à la source.</p>
+      </details>
+      <details class="fi">
+        <summary>Comment fonctionne le portage salarial ?</summary>
+        <p>Le portage salarial permet à un consultant indépendant de travailler sous statut salarié via une société de portage. Cette société prélève des <strong>frais de gestion</strong> (généralement 3 à 12 % du CA HT) puis vous verse un salaire sur lequel s'appliquent les cotisations salariales classiques. Vous pouvez ajuster le taux de frais dans le simulateur (slider dédié).</p>
+      </details>
+      <details class="fi">
+        <summary>Comment fonctionne le prélèvement à la source ?</summary>
+        <p>Depuis 2019, l'impôt sur le revenu est prélevé directement chaque mois. Le taux est personnalisé et recalculé chaque année par l'administration fiscale. Retrouvez-le sur <strong>impots.gouv.fr</strong> ou sur votre dernier bulletin de salaire.</p>
+      </details>
+      <details class="fi">
+        <summary>SMIC 2024 : combien en net ?</summary>
+        <p>Le SMIC brut 2024 est de <strong>1 801,80 €/mois</strong> (35h/semaine). Il correspond à environ <strong>1 398 € net</strong> pour un non-cadre avant prélèvement à la source. Cliquez sur le bouton « SMIC » pour simuler directement.</p>
+      </details>
+      <details class="fi">
+        <summary>Ces calculs sont-ils fiables ?</summary>
+        <p>Ce simulateur fournit une <strong>estimation</strong> basée sur les taux 2024 officiels (URSSAF, AGIRC-ARRCO, DGFiP). Pour des situations complexes (avantages en nature, participation, intéressement…), consultez votre service RH ou un expert-comptable.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ftr-in">
+    <div class="ftr-brand">SalaireNet</div>
+    <p class="ftr-legal">Simulateur indicatif · Taux 2024 officiels (URSSAF, AGIRC-ARRCO, DGFiP) · Les résultats sont des estimations, non des garanties contractuelles.</p>
+    <div class="ftr-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Contact</a>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — MOTEUR DE CALCUL + UI
+     ═══════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ════════════════════════════════════════════
+   1. CONSTANTES & TAUX 2024
+   ════════════════════════════════════════════ */
+
+const PMSS        = 3864;      // Plafond Mensuel Sécurité Sociale 2024
+const HEURES_MOIS = 151.67;    // Heures légales mensuelles (35h × 52/12)
+const JOURS_MOIS  = 22;        // Jours ouvrés moyens par mois
+
+// Cotisations SALARIALES (% du brut)
+// plafonne  → assiette = min(brut, PMSS)
+// tranche2  → assiette = max(0, brut - PMSS)
+// cadreOnly → uniquement statut 'cadre'
+const SAL = {
+  vieilP:   { r:.0690, p:true,  lbl:'Assurance vieillesse (plafonné 6,90 %)' },
+  vieilD:   { r:.0040, p:false, lbl:'Assurance vieillesse (déplafonné 0,40 %)' },
+  compT1:   { r:.0317, p:true,  lbl:'Retraite compl. AGIRC-ARRCO T1 (3,17 %)' },
+  CEG:      { r:.0086, p:false, lbl:'CEG (0,86 %)' },
+  compT2:   { r:.0864, t2:true, co:true, lbl:'Retraite compl. AGIRC-ARRCO T2 (8,64 %)' },
+  CET:      { r:.0014, p:false, co:true, lbl:'CET (0,14 %)' },
+};
+
+// CSG/CRDS (assiette = brut × 98,25 %)
+const CSG = {
+  d:  { r:.0680, ded:true,  lbl:'CSG déductible (6,80 %)' },
+  nd: { r:.0240, ded:false, lbl:'CSG non déductible (2,40 %)' },
+  c:  { r:.0050, ded:false, lbl:'CRDS (0,50 %)' },
+};
+
+// Cotisations PATRONALES (% du brut)
+const PAT = {
+  mal:  { r:.1300, p:false },
+  viP:  { r:.0845, p:true  },
+  viD:  { r:.0175, p:false },
+  af:   { r:.0525, p:false },
+  at:   { r:.0200, p:false },
+  cho:  { r:.0405, p:false },
+  cT1:  { r:.0472, p:true  },
+  cT2:  { r:.1288, t2:true, co:true },
+  CEG:  { r:.0129, p:false },
+  CET:  { r:.0021, p:false, co:true },
+  FNAL: { r:.0010, p:false },
+};
+
+// Barème IR 2024 (tranches annuelles par part)
+const IR_BAREME = [
+  { lo:0,      hi:11294,   r:0    },
+  { lo:11294,  hi:28797,   r:.11  },
+  { lo:28797,  hi:82341,   r:.30  },
+  { lo:82341,  hi:177106,  r:.41  },
+  { lo:177106, hi:Infinity,r:.45  },
+];
+
+/* ════════════════════════════════════════════
+   2. HELPERS
+   ════════════════════════════════════════════ */
+
+const R2  = n => Math.round(n * 100) / 100;
+const FMT = (n, d=0) => (isFinite(n) && n !== null ? n : 0)
+              .toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const EUR = (n, d=0) => FMT(n,d) + ' €';
+const PCT = (n, t)   => t > 0 ? (n/t*100).toFixed(1)+' %' : '0 %';
+
+function calcIR(revAnnuel, parts) {
+  const qf = revAnnuel / parts;
+  let irQF = 0;
+  const rows = [];
+  for (const t of IR_BAREME) {
+    if (t.r === 0 || qf <= t.lo) continue;
+    const base = Math.min(qf, t.hi) - t.lo;
+    const m    = R2(base * t.r);
+    irQF += m;
+    rows.push({
+      lbl: `${FMT(t.lo)} – ${t.hi===Infinity?'∞':FMT(t.hi)} €`,
+      taux: (t.r*100).toFixed(0)+' %',
+      mt:  R2(m * parts)
+    });
+  }
+  return { total: R2(irQF * parts), rows };
+}
+
+/* ════════════════════════════════════════════
+   3. MOTEUR DE CALCUL PRINCIPAL
+   ════════════════════════════════════════════ */
+
+/*
+  Paramètres :
+  saisie      : valeur saisie (number)
+  mode        : 'brut-net' | 'net-brut'
+  period      : 'mensuel' | 'annuel' | 'horaire'
+  statut      : 'non-cadre'|'cadre'|'fonctionnaire'|'liberal'|'portage'|'apprenti'
+  tps         : 10..100 (%)
+  nbMois      : 12..15
+  parts       : quotient familial (number)
+  pas         : taux PAS 0..45 (%)
+  portFrais   : taux frais portage 1..15 (%)
+  optMutuelle : bool
+  optTickets  : bool
+  optHS       : bool
+  optTT       : bool
+*/
+function calc(p) {
+  const { saisie, mode, period, statut, tps, nbMois, parts, pas,
+          portFrais, optMutuelle, optTickets, optHS, optTT } = p;
+
+  const tauxTps = tps / 100;
+
+  /* ── Étape 1 : Normaliser → brut mensuel équivalent plein-temps ── */
+  let brutPT; // brut mensuel, temps plein
+
+  if (mode === 'brut-net') {
+    if      (period === 'mensuel') brutPT = saisie;
+    else if (period === 'annuel')  brutPT = saisie / nbMois;
+    else                           brutPT = saisie * HEURES_MOIS; // horaire × h/mois
+  } else {
+    // net-brut : estimation inverse selon le ratio net/brut approximatif du statut
+    const ratio =
+      statut === 'cadre'          ? 0.752 :
+      statut === 'fonctionnaire'  ? 0.835 :
+      statut === 'liberal'        ? 0.540 :
+      statut === 'portage'        ? (1 - portFrais/100) * 0.775 :
+      statut === 'apprenti'       ? 1.000 :
+                                    0.775; // non-cadre
+    if      (period === 'mensuel') brutPT = saisie / ratio;
+    else if (period === 'annuel')  brutPT = (saisie / nbMois) / ratio;
+    else                           brutPT = (saisie * HEURES_MOIS) / ratio;
+  }
+
+  /* ── Étape 2 : Appliquer le temps partiel ── */
+  // (une seule fois, après normalisation plein-temps)
+  let brutBase = R2(brutPT * tauxTps);
+
+  /* ── Étape 3 : Heures supplémentaires ── */
+  // Exonérées de cotisations et d'IR jusqu'à 7 518 €/an (non simulé ici, appliqué brut)
+  let brutHS = 0;
+  if (optHS && statut !== 'apprenti') {
+    const txH = brutBase / (HEURES_MOIS * tauxTps); // taux horaire réel
+    brutHS = R2(txH * 1.25 * 10);
+  }
+  const brutMensuel = R2(brutBase + brutHS);
+
+  /* ── Étape 4 : Portage salarial — déduction frais de gestion ── */
+  // Le CA brut = brutMensuel, les frais sont prélevés avant le "salaire chargé"
+  // => le brut soumis à cotisations = brutMensuel × (1 - tauxFrais)
+  let brutSoumis = brutMensuel;
+  let fraisPortage = 0;
+  if (statut === 'portage') {
+    fraisPortage = R2(brutMensuel * portFrais / 100);
+    brutSoumis   = R2(brutMensuel - fraisPortage);
+  }
+
+  /* ── Étape 5 : Cas apprenti — exonéré de tout ── */
+  if (statut === 'apprenti') {
+    return build({
+      brutMensuel, brutHS, brutSoumis: brutMensuel, fraisPortage: 0,
+      net: brutMensuel, cotisTotal: 0, csgTotal: 0, csgDed: 0,
+      patronalTotal: 0, details: [],
+      irTotal: 0, irMensuel: 0, irRows: [],
+      pasMontant: 0, netApresIR: brutMensuel,
+      nbMois, tps, pas, parts, optMutuelle, optTickets, optTT,
+    });
+  }
+
+  /* ── Étape 6 : Calcul cotisations salariales ── */
+  const pla  = Math.min(brutSoumis, PMSS);   // assiette plafonnée
+  const dep  = brutSoumis;                   // assiette déplafonnée
+  const tr2  = Math.max(0, brutSoumis-PMSS); // tranche 2 (au-delà du PMSS)
+  const aCsg = R2(brutSoumis * 0.9825);      // assiette CSG/CRDS
+
+  const details = [];
+  let cotisTotal = 0;
+  let csgTotal   = 0;
+  let csgDed     = 0;
+
+  if (statut === 'fonctionnaire') {
+    // Pension civile (taux global incluant part déductible)
+    const pension = R2(brutSoumis * 0.1120);
+    details.push({ lbl:'Pension civile (CNRACL/SRE, 11,20 %)', mt: pension });
+    cotisTotal += pension;
+    // CSG/CRDS s'applique aussi aux fonctionnaires
+    const cd  = R2(aCsg * CSG.d.r);
+    const cnd = R2(aCsg * CSG.nd.r);
+    const cr  = R2(aCsg * CSG.c.r);
+    csgDed   = cd;
+    csgTotal = cd + cnd + cr;
+    details.push({ lbl:CSG.d.lbl,  mt:cd,  csg:true });
+    details.push({ lbl:CSG.nd.lbl, mt:cnd, csg:true });
+    details.push({ lbl:CSG.c.lbl,  mt:cr,  csg:true });
+
+  } else if (statut === 'liberal') {
+    // TNS : cotisations URSSAF/CIPAV (~45 % tout compris, CSG incluse)
+    const cotisLib = R2(brutSoumis * 0.45);
+    details.push({ lbl:'Cotisations sociales TNS/URSSAF (~45 %, CSG incluse)', mt: cotisLib });
+    cotisTotal = cotisLib;
+    // Pas de CSG séparée pour le libéral (incluse dans les 45 %)
+
+  } else {
+    // Non-cadre, cadre, portage : cotisations du régime général
+    for (const [, c] of Object.entries(SAL)) {
+      if (c.co && statut !== 'cadre') continue; // T2 et CET : cadre seulement
+      const a = c.t2 ? tr2 : c.p ? pla : dep;
+      const m = R2(a * c.r);
+      if (m <= 0) continue;
+      details.push({ lbl: c.lbl, mt: m });
+      cotisTotal += m;
+    }
+    // CSG/CRDS
+    const cd  = R2(aCsg * CSG.d.r);
+    const cnd = R2(aCsg * CSG.nd.r);
+    const cr  = R2(aCsg * CSG.c.r);
+    csgDed   = cd;
+    csgTotal = cd + cnd + cr;
+    details.push({ lbl:CSG.d.lbl,  mt:cd,  csg:true });
+    details.push({ lbl:CSG.nd.lbl, mt:cnd, csg:true });
+    details.push({ lbl:CSG.c.lbl,  mt:cr,  csg:true });
+  }
+
+  const net = R2(brutSoumis - cotisTotal - csgTotal);
+
+  /* ── Étape 7 : Cotisations patronales ── */
+  let patronalTotal = 0;
+  if (statut !== 'liberal' && statut !== 'portage' && statut !== 'apprenti') {
+    for (const [, c] of Object.entries(PAT)) {
+      if (c.co && statut !== 'cadre') continue;
+      const a = c.t2 ? tr2 : c.p ? pla : dep;
+      patronalTotal += R2(a * c.r);
+    }
+    patronalTotal = R2(patronalTotal);
+  }
+
+  /* ── Étape 8 : Impôt sur le revenu ── */
+  // Revenu imposable = (brut soumis - cotisations déductibles - CSG déductible) × nbMois - abat.10 %
+  const revFiscMens  = R2(brutSoumis - cotisTotal - csgDed);
+  const revBrut12    = revFiscMens * nbMois;
+  const abat         = Math.min(R2(revBrut12 * 0.10), 14171);
+  const revImposable = Math.max(0, R2(revBrut12 - abat));
+  const { total: irTotal, rows: irRows } = calcIR(revImposable, parts);
+  const irMensuel = R2(irTotal / 12);
+
+  /* ── Étape 9 : PAS ── */
+  const pasMontant = R2(net * pas / 100);
+  const netApresIR = R2(net - pasMontant);
+
+  return build({
+    brutMensuel, brutHS, brutSoumis, fraisPortage,
+    net, cotisTotal, csgTotal, csgDed,
+    patronalTotal, details,
+    irTotal, irMensuel, irRows,
+    pasMontant, netApresIR,
+    nbMois, tps, pas, parts, optMutuelle, optTickets, optTT,
+  });
+}
+
+/* ── Assemblage du résultat ── */
+function build(d) {
+  const {
+    brutMensuel, brutHS, brutSoumis, fraisPortage,
+    net, cotisTotal, csgTotal, csgDed,
+    patronalTotal, details,
+    irTotal, irMensuel, irRows,
+    pasMontant, netApresIR,
+    nbMois, tps, pas, parts, optMutuelle, optTickets, optTT,
+  } = d;
+
+  const dedMut   = optMutuelle ? 50  : 0;
+  const dedTkt   = optTickets  ? 100 : 0;
+  const addTT    = optTT       ? 25  : 0;
+  const netFinal = R2(netApresIR - dedMut - dedTkt + addTT);
+
+  const coutEmployeur = R2(brutSoumis + patronalTotal);
+  const tauxTps       = tps / 100;
+
+  const toAnn = x => R2(x * nbMois);
+  const toHor = x => R2(x / (HEURES_MOIS * tauxTps));
+
+  const tauxCharges = brutSoumis > 0
+    ? ((cotisTotal + csgTotal) / brutSoumis * 100).toFixed(1) + ' %' : '— %';
+  const tauxIR = irTotal > 0 && net * nbMois > 0
+    ? (irTotal / (net * nbMois) * 100).toFixed(1) + ' %' : '0 %';
+
+  return {
+    brutMensuel, brutSoumis, brutHS, fraisPortage,
+    net, netApresIR, netFinal,
+    cotisTotal, csgTotal, csgDed, patronalTotal,
+    details, irTotal, irMensuel, irRows,
+    pasMontant, dedMut, dedTkt, addTT,
+    coutEmployeur, tauxCharges, tauxIR,
+    nbMois, tps,
+
+    // Annuel
+    brutAnnuel:     toAnn(brutMensuel),
+    netAnnuel:      toAnn(net),
+    netFinalAnnuel: toAnn(netFinal),
+    // Horaire
+    brutHoraire:     toHor(brutMensuel),
+    netHoraire:      toHor(net),
+    netFinalHoraire: toHor(netFinal),
+  };
+}
+
+/* ════════════════════════════════════════════
+   4. ÉTAT GLOBAL
+   ════════════════════════════════════════════ */
+
+const S = {
+  mode:'brut-net', period:'mensuel', statut:'non-cadre',
+  tps:100, nbMois:12, parts:1, pas:0,
+  portFrais:7,
+  resPeriod:'mensuel',
+  bdOpen:false,
+};
+
+/* ════════════════════════════════════════════
+   5. BINDINGS & INIT
+   ════════════════════════════════════════════ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  bindToggle('modeCtrl',   v => { S.mode   = v; upSalLbl(); run(); });
+  bindToggle('moisCtrl',   v => { S.nbMois = +v; run(); });
+  bindToggle('periodCtrl', v => { S.period  = v; run(); });
+  bindToggle('resTabsCtrl',v => { S.resPeriod = v; run(); });
+
+  // Statuts
+  document.querySelectorAll('#statutCtrl .stbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#statutCtrl .stbtn').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      S.statut = b.dataset.v;
+      document.getElementById('portagePanel').classList.toggle('vis', S.statut === 'portage');
+      run();
+    });
+  });
+
+  // Salary input (debounce 80ms)
+  let tmr;
+  document.getElementById('salInput').addEventListener('input', () => {
+    clearTimeout(tmr); tmr = setTimeout(run, 80);
+  });
+
+  // Slider : temps de travail
+  document.getElementById('tpsSlider').addEventListener('input', function() {
+    S.tps = +this.value;
+    const h = (HEURES_MOIS * S.tps / 100).toFixed(2).replace('.','h');
+    document.getElementById('tpsVal').textContent = S.tps + ' %';
+    document.getElementById('tpsH').textContent   = '· ' + h + '/mois';
+    run();
+  });
+
+  // Slider : PAS
+  document.getElementById('pasSlider').addEventListener('input', function() {
+    S.pas = +this.value;
+    document.getElementById('pasVal').textContent = S.pas.toFixed(1) + ' %';
+    document.getElementById('pasHint').style.display   = S.pas > 0 ? '' : 'none';
+    document.getElementById('pasSpacer').style.display = S.pas > 0 ? 'none' : '';
+    run();
+  });
+
+  // Slider : portage frais
+  document.getElementById('portageSlider').addEventListener('input', function() {
+    S.portFrais = +this.value;
+    document.getElementById('portageLabel').textContent = S.portFrais.toFixed(1) + ' %';
+    // Met à jour le badge du bouton portage
+    document.getElementById('portageBadge').textContent = '~' + (S.portFrais + 23).toFixed(0) + ' %';
+    run();
+  });
+
+  // Fiscal
+  document.getElementById('fiscal').addEventListener('change', function() {
+    S.parts = +this.value; run();
+  });
+
+  // Checkboxes
+  ['optMutuelle','optTickets','optHS','optTT'].forEach(id =>
+    document.getElementById(id).addEventListener('change', run)
+  );
+
+  // Presets
+  document.querySelectorAll('.pbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById('salInput').value = b.dataset.v; run();
+    });
+  });
+
+  // Reset
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+  // Breakdown toggle
+  document.getElementById('bdToggle').addEventListener('click', () => {
+    S.bdOpen = !S.bdOpen;
+    document.getElementById('bdBody').style.display = S.bdOpen ? 'block' : 'none';
+    document.getElementById('bdToggle').textContent  = S.bdOpen ? 'Masquer le détail ▴' : 'Afficher le détail ▾';
+    if (S.bdOpen) run();
+  });
+
+  // Mobile burger
+  document.getElementById('burger').addEventListener('click', () => {
+    document.getElementById('hdrNav').classList.toggle('open');
+  });
+
+  // Presets : fermer nav mobile au clic sur un lien
+  document.querySelectorAll('.hdr-nav a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('hdrNav').classList.remove('open'));
+  });
+
+  renderExamples();
+  run();
+});
+
+/* ════════════════════════════════════════════
+   6. HELPERS UI
+   ════════════════════════════════════════════ */
+
+function bindToggle(id, cb) {
+  document.querySelectorAll(`#${id} [data-v]`).forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll(`#${id} [data-v]`).forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      cb(b.dataset.v);
+    });
+  });
+}
+
+function upSalLbl() {
+  document.getElementById('salLbl').textContent =
+    S.mode === 'brut-net' ? 'Salaire brut' : 'Salaire net';
+}
+
+function $id(id)       { return document.getElementById(id); }
+function txt(id, v)    { const e=$id(id); if(e) e.textContent=v; }
+function html(id, v)   { const e=$id(id); if(e) e.innerHTML=v; }
+function show(id, v)   { const e=$id(id); if(e) e.style.display=v?'':'none'; }
+
+function popAnim(id) {
+  const e = $id(id);
+  if (!e) return;
+  e.classList.remove('pop');
+  void e.offsetWidth;
+  e.classList.add('pop');
+}
+
+/* ════════════════════════════════════════════
+   7. RUN — Calcul + Rendu
+   ════════════════════════════════════════════ */
+
+function run() {
+  const saisie = parseFloat($id('salInput').value) || 0;
+  const r = calc({
+    saisie,
+    mode:       S.mode,
+    period:     S.period,
+    statut:     S.statut,
+    tps:        S.tps,
+    nbMois:     S.nbMois,
+    parts:      S.parts,
+    pas:        S.pas,
+    portFrais:  S.portFrais,
+    optMutuelle:$id('optMutuelle').checked,
+    optTickets: $id('optTickets').checked,
+    optHS:      $id('optHS').checked,
+    optTT:      $id('optTT').checked,
+  });
+  renderResults(r);
+}
+
+/* ════════════════════════════════════════════
+   8. RENDU RÉSULTATS
+   ════════════════════════════════════════════ */
+
+function renderResults(r) {
+  const p   = S.resPeriod;
+  const dec = p === 'horaire' ? 2 : 0;
+  const showIR = S.pas > 0;
+
+  // Valeurs selon période
+  const vBrut  = p==='annuel' ? r.brutAnnuel   : p==='horaire' ? r.brutHoraire   : r.brutMensuel;
+  const vNet   = p==='annuel' ? r.netAnnuel    : p==='horaire' ? r.netHoraire    : r.net;
+  const vNetIR = p==='annuel' ? r.netFinalAnnuel : p==='horaire' ? r.netFinalHoraire : r.netFinal;
+
+  // Grands chiffres
+  html('rBrut', `${FMT(vBrut,dec)} <small>€</small>`);
+  html('rNet',  `${FMT(vNet, dec)} <small>€</small>`);
+  if (showIR) html('rNetIR', `${FMT(vNetIR,dec)} <small>€</small>`);
+
+  show('colIR', showIR);
+  show('irLeg', showIR);
+
+  ['rBrut','rNet','rNetIR'].forEach(popAnim);
+
+  // Barre de répartition
+  const tot  = r.brutSoumis || 1;
+  const pNet = Math.max(0, r.net        / tot * 100);
+  const pCs  = r.cotisTotal             / tot * 100;
+  const pCsg = r.csgTotal               / tot * 100;
+  const pIR  = showIR ? (r.pasMontant   / tot * 100) : 0;
+
+  $id('rbNet').style.width = pNet.toFixed(1) + '%';
+  $id('rbCs').style.width  = pCs.toFixed(1)  + '%';
+  $id('rbCsg').style.width = pCsg.toFixed(1) + '%';
+  $id('rbIr').style.width  = pIR.toFixed(1)  + '%';
+
+  txt('lpNet', pNet.toFixed(0) + ' %');
+  txt('lpCs',  pCs.toFixed(0)  + ' %');
+  txt('lpCsg', pCsg.toFixed(0) + ' %');
+  txt('lpIr',  pIR.toFixed(0)  + ' %');
+
+  // Métriques
+  txt('mCharges', r.tauxCharges);
+  txt('mCout',    EUR(r.coutEmployeur));
+  txt('mAnnuel',  EUR(r.netAnnuel));
+  txt('mIR',      r.tauxIR);
+  txt('mHoraire', FMT(r.netHoraire,2) + ' €');
+  txt('mJour',    FMT(r.net / JOURS_MOIS, 2) + ' €');
+
+  // IR par tranches
+  if (r.irTotal > 0 && showIR) {
+    show('irCard', true);
+    html('irBody',
+      r.irRows.map(t =>
+        `<div class="ir-row">
+           <span class="ir-lbl">Tranche ${t.lbl} @ ${t.taux}</span>
+           <span class="ir-val">${EUR(t.mt)}</span>
+         </div>`
+      ).join('') +
+      `<div class="ir-row ir-tot">
+         <span class="ir-lbl">Total IR annuel estimé</span>
+         <span class="ir-val">${EUR(r.irTotal)}</span>
+       </div>
+       <div class="ir-row">
+         <span class="ir-lbl">Soit retenu chaque mois (PAS)</span>
+         <span class="ir-val">${EUR(r.pasMontant)}</span>
+       </div>`
+    );
+  } else {
+    show('irCard', false);
+  }
+
+  // Breakdown (rendu uniquement si ouvert)
+  if (S.bdOpen) renderBreakdown(r, showIR);
+
+  // Comparaison statuts
+  renderCompare(r.brutMensuel);
+}
+
+/* ─── Breakdown détaillé ─── */
+function renderBreakdown(r, showIR) {
+  const classic = r.details.filter(d => !d.csg);
+  const csgRows = r.details.filter(d =>  d.csg);
+
+  let h = '';
+
+  h += `<div class="bds">Salaire brut</div>`;
+  h += bdr('Salaire brut mensuel', EUR(r.brutMensuel), 'muted');
+  if (r.brutHS     > 0) h += bdr('Dont heures supplémentaires', EUR(r.brutHS),     'muted', true);
+  if (r.fraisPortage > 0) h += bdr('Frais gestion portage ('+S.portFrais+' %)', '− '+EUR(r.fraisPortage), 'warn', false);
+  if (r.fraisPortage > 0) h += bdr('Brut soumis à cotisations', EUR(r.brutSoumis), 'muted', true);
+
+  if (classic.length) {
+    const tc = classic.reduce((s,x)=>s+x.mt, 0);
+    h += `<div class="bds">Cotisations sociales salariales</div>`;
+    h += bdr('Total cotisations', '− '+EUR(tc), 'neg');
+    classic.forEach(d => h += bdr(d.lbl, '− '+EUR(d.mt), 'neg', true));
+  }
+
+  if (csgRows.length) {
+    const tc = csgRows.reduce((s,x)=>s+x.mt, 0);
+    h += `<div class="bds">CSG / CRDS</div>`;
+    h += bdr('Total CSG/CRDS', '− '+EUR(tc), 'neg');
+    csgRows.forEach(d => h += bdr(d.lbl, '− '+EUR(d.mt), 'neg', true));
+  }
+
+  h += `<div class="net-box"><span>Net social mensuel</span><span>${EUR(r.net)}</span></div>`;
+
+  if (r.dedMut || r.dedTkt || r.addTT) {
+    h += `<div class="bds">Avantages & déductions</div>`;
+    if (r.dedMut) h += bdr('Mutuelle entreprise', '− '+EUR(r.dedMut), 'neg');
+    if (r.dedTkt) h += bdr('Tickets restaurant (part sal.)', '− '+EUR(r.dedTkt), 'neg');
+    if (r.addTT)  h += bdr('Allocation télétravail', '+ '+EUR(r.addTT), 'pos');
+  }
+
+  if (showIR && r.pasMontant > 0) {
+    h += `<div class="bds">Prélèvement à la source (PAS)</div>`;
+    h += bdr('Impôt retenu ce mois', '− '+EUR(r.pasMontant), 'neg');
+  }
+
+  h += `<div class="bdr total-bdr"><span class="bdl">Net à payer</span><span class="bdv muted">${EUR(r.netFinal)}</span></div>`;
+
+  h += `<div class="bds">Coût employeur</div>`;
+  h += bdr('Charges patronales estimées', '+ '+EUR(r.patronalTotal), 'warn');
+  h += bdr('Coût employeur mensuel', EUR(r.coutEmployeur), 'muted');
+  h += bdr('Coût employeur annuel',  EUR(r.coutEmployeur * r.nbMois), 'muted', true);
+
+  html('bdBody', h);
+}
+function bdr(lbl, val, cls, indent=false) {
+  return `<div class="bdr"><span class="bdl${indent?' in':''}">${lbl}</span><span class="bdv ${cls}">${val}</span></div>`;
+}
+
+/* ─── Comparaison multi-statuts ─── */
+const CMP_STATUTS = [
+  {v:'non-cadre',    lbl:'Non-cadre',        ico:'👔'},
+  {v:'cadre',        lbl:'Cadre',             ico:'💼'},
+  {v:'fonctionnaire',lbl:'Fonction publique', ico:'🏛️'},
+  {v:'portage',      lbl:'Portage salarial',  ico:'🤝'},
+];
+
+function renderCompare(brutMensuel) {
+  if (!brutMensuel) return;
+  const data = CMP_STATUTS.map(s => {
+    const r = calc({
+      saisie:brutMensuel, mode:'brut-net', period:'mensuel',
+      statut:s.v, tps:100, nbMois:12, parts:1, pas:0,
+      portFrais:S.portFrais,
+      optMutuelle:false,optTickets:false,optHS:false,optTT:false,
+    });
+    return { ...s, net: r.net };
+  });
+  const maxNet = Math.max(...data.map(d=>d.net));
+  html('cmpBody', data.map(d => {
+    const w = maxNet>0 ? (d.net/maxNet*100).toFixed(1) : 0;
+    const act = d.v === S.statut ? ' active' : '';
+    return `<div class="cmp-row${act}">
+      <span class="cmp-ico">${d.ico}</span>
+      <span class="cmp-lbl">${d.lbl}</span>
+      <div class="cmp-bar-w"><div class="cmp-bar" style="width:${w}%"></div></div>
+      <span class="cmp-net">${EUR(d.net)}</span>
+    </div>`;
+  }).join(''));
+}
+
+/* ════════════════════════════════════════════
+   9. TABLE D'EXEMPLES
+   ════════════════════════════════════════════ */
+
+function renderExamples() {
+  const BRUTS = [1801.80,2000,2500,3000,3500,4000,5000,6000,8000,10000];
+  html('exBody', BRUTS.map(brut => {
+    const r = calc({
+      saisie:brut, mode:'brut-net', period:'mensuel',
+      statut:'non-cadre', tps:100, nbMois:12, parts:1, pas:0,
+      portFrais:7,
+      optMutuelle:false,optTickets:false,optHS:false,optTT:false,
+    });
+    const ratio = brut>0 ? (r.net/brut*100).toFixed(1)+' %' : '—';
+    return `<tr>
+      <td><strong>${EUR(brut)}</strong></td>
+      <td class="g">${EUR(r.net)}</td>
+      <td class="g">${EUR(r.netAnnuel)}</td>
+      <td>${r.tauxCharges}</td>
+      <td class="b">${EUR(r.coutEmployeur)}</td>
+      <td>${ratio}</td>
+    </tr>`;
+  }).join(''));
+}
+
+/* ════════════════════════════════════════════
+   10. RESET
+   ════════════════════════════════════════════ */
+
+function resetAll() {
+  $id('salInput').value    = 3000;
+  $id('tpsSlider').value   = 100;
+  $id('pasSlider').value   = 0;
+  $id('portageSlider').value = 7;
+  $id('fiscal').value      = '1';
+
+  txt('tpsVal',       '100 %');
+  txt('tpsH',         '· 151h67/mois');
+  txt('pasVal',       '0,0 %');
+  txt('portageLabel', '7,0 %');
+  txt('portageBadge', '~30 %');
+
+  show('pasHint',    false);
+  show('portagePanel', false);
+  $id('pasSpacer').style.display = '';
+
+  ['optMutuelle','optTickets','optHS','optTT'].forEach(id => $id(id).checked=false);
+
+  // Segments
+  activeSeg('modeCtrl',   'brut-net');
+  activeSeg('periodCtrl', 'mensuel');
+  activeSeg('moisCtrl',   '12');
+  activeSeg('resTabsCtrl','mensuel');
+
+  // Statut
+  document.querySelectorAll('#statutCtrl .stbtn').forEach(b => {
+    b.classList.toggle('on', b.dataset.v === 'non-cadre');
+  });
+
+  // Breakdown
+  $id('bdBody').style.display = 'none';
+  txt('bdToggle', 'Afficher le détail ▾');
+
+  Object.assign(S, {
+    mode:'brut-net', period:'mensuel', statut:'non-cadre',
+    tps:100, nbMois:12, parts:1, pas:0,
+    portFrais:7, resPeriod:'mensuel', bdOpen:false,
+  });
+
+  upSalLbl();
+  run();
+}
+
+function activeSeg(id, v) {
+  document.querySelectorAll(`#${id} [data-v]`).forEach(b =>
+    b.classList.toggle('on', b.dataset.v === v)
+  );
+}
+</script>
+</body>
+</html>
